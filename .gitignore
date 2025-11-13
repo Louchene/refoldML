@@ -1,0 +1,19 @@
+# Dossiers de dépendances Python
+__pycache__/
+*.pyc
+.ipynb_checkpoints
+
+# Dépendances générées par les outils
+node_modules/
+venv/
+.DS_Store
+
+# Données volumineuses (ne pas commiter les données brutes ou nettoyées)
+data/
+
+# Modèles entraînés (si volumineux, utilisez Git LFS ou ne les commitez pas)
+models/
+
+# Fichiers de log/temporaires
+*.log
+temp/
