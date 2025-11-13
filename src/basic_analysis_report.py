@@ -1,8 +1,10 @@
 import pandas as pd
 import numpy as np
+from pathlib import Path
 
 # --- Configuration ---
-file_path_clean = '/home/louchene/refoldML/REFOLDdb_CLEAN.csv'
+PROJECT_ROOT = Path(__file__).parent.parent
+file_path_clean = PROJECT_ROOT / "data" / "REFOLDdb_CLEAN.csv"  # Read from data/
 report_path = 'analyse_refold_report.md'
 
 # Charger le fichier nettoyé

@@ -4,17 +4,19 @@ from sklearn.preprocessing import StandardScaler
 from sklearn.ensemble import RandomForestClassifier
 from sklearn.metrics import classification_report, accuracy_score, confusion_matrix
 import numpy as np
+from pathlib import Path
 
 # --- Configuration et Chargement ---
-file_path_clean = '/home/louchene/refoldML/REFOLDdb_CLEAN.csv'
+PROJECT_ROOT = Path(__file__).parent.parent
+DATA_FILE = PROJECT_ROOT / "data" / "REFOLDdb_CLEAN.csv"  # Read from data/
 model_report_path = 'model_random_forest_report.md'
 target_variable = 'activity'
 
 # Charger le fichier nettoyé
 try:
-    df = pd.read_csv(file_path_clean, sep=';')
+    df = pd.read_csv(DATA_FILE, sep=';')
 except FileNotFoundError:
-    print(f"Erreur : Le fichier {file_path_clean} n'a pas été trouvé. Veuillez vérifier le chemin d'accès.")
+    print(f"Erreur : Le fichier {DATA_FILE} n'a pas été trouvé. Veuillez vérifier le chemin d'accès.")
     exit()
 
 # --- 1. Définition des Variables X (Explicatives) et Y (Cible) ---

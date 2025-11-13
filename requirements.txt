@@ -1,0 +1,23 @@
+# Core data science
+pandas==2.3.3
+numpy==2.2.5
+scikit-learn==1.7.2
+scipy==1.15.3
+
+# Visualization & reporting
+matplotlib==3.10.6
+seaborn==0.13.2
+
+# ML utilities
+joblib==1.5.2
+
+# Biology tools
+biopython==1.84
+scikit-bio==0.6.2
+
+# Deep learning (optional, for future use)
+torch==2.8.0
+transformers==4.56.2
+
+# Utilities
+python-dotenv==1.1.1

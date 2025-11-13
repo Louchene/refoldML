@@ -4,9 +4,11 @@ from sklearn.preprocessing import StandardScaler
 from sklearn.linear_model import LogisticRegression
 from sklearn.metrics import classification_report, accuracy_score, confusion_matrix
 import numpy as np
+from pathlib import Path
 
 # --- Configuration et Chargement ---
-file_path_clean = '/home/louchene/refoldML/REFOLDdb_CLEAN.csv'
+PROJECT_ROOT = Path(__file__).parent.parent
+file_path_clean = PROJECT_ROOT / "data" / "REFOLDdb_CLEAN.csv"  # Read from data/
 model_report_path = 'model_logistic_regression_report.md'
 target_variable = 'activity'
 

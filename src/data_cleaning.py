@@ -1,8 +1,15 @@
+from pathlib import Path
 import pandas as pd
 import numpy as np
 
+PROJECT_ROOT = Path(__file__).parent.parent
+DATA_DIR = PROJECT_ROOT / "data"
+INPUT_FILE = DATA_DIR / "REFOLDDB.tsv"
+OUTPUT_FILE = DATA_DIR / "REFOLDdb_CLEAN.csv"  # Save to data/ not root
+
+file_path = INPUT_FILE
+
 # A. Chargement du fichier avec le bon séparateur
-file_path = '/home/louchene/refoldML/data/REFOLDDB.tsv' 
 df = pd.read_csv(file_path, sep='\t', encoding='utf-8')
 
 # --- Étape B : Création de Fonction (Feature Engineering) ---
@@ -41,5 +48,5 @@ print("\nStatistiques d'activité (Variable Réponse) :")
 print(df['activity'].value_counts())
 
 # Code pour sauvegarder la base de données nettoyée (à exécuter APRÈS le nettoyage)
-df.to_csv('REFOLDdb_CLEAN.csv', index=False, sep=';')
-print("Base de données nettoyée sauvegardée sous 'REFOLDdb_CLEAN.csv'")
+df.to_csv(OUTPUT_FILE, index=False, sep=';')
+print(f"Base de données nettoyée sauvegardée sous '{OUTPUT_FILE}'")

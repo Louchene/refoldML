@@ -1,10 +1,9 @@
 import pandas as pd
+from pathlib import Path
 
-# CHARGEMENT DU FICHIER NETTOYÉ
-# Assurez-vous que le chemin d'accès au fichier est correct pour votre environnement
-# Nous utilisons ';' comme séparateur car nous l'avons spécifié lors de la sauvegarde.
-file_path_clean = '/home/louchene/refoldML/REFOLDdb_CLEAN.csv' 
-df = pd.read_csv(file_path_clean, sep=';')
+# Define project directories
+PROJECT_ROOT = Path(__file__).parent.parent
+DATA_FILE = PROJECT_ROOT / "data" / "REFOLDdb_CLEAN.csv"  # Read from data/
 
 # --- 1. Analyse Longueur de la Protéine vs. Activité ---
 print("--- 1. Analyse Longueur de la Protéine vs. Activité ---")
