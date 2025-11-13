@@ -4,14 +4,17 @@ from pathlib import Path
 
 # --- Configuration ---
 PROJECT_ROOT = Path(__file__).parent.parent
-file_path_clean = PROJECT_ROOT / "data" / "REFOLDdb_CLEAN.csv"  # Read from data/
-report_path = 'analyse_refold_report.md'
+DATA_FILE = PROJECT_ROOT / "data" / "REFOLDdb_CLEAN.csv"
+REPORTS_DIR = PROJECT_ROOT / "reports"
+REPORTS_DIR.mkdir(parents=True, exist_ok=True)
+
+report_path = REPORTS_DIR / "basic_analysis_report.md"
 
 # Charger le fichier nettoyé
 try:
-    df = pd.read_csv(file_path_clean, sep=';')
+    df = pd.read_csv(DATA_FILE, sep=';')
 except FileNotFoundError:
-    print(f"Erreur : Le fichier {file_path_clean} n'a pas été trouvé. Veuillez vérifier le chemin d'accès.")
+    print(f"Erreur : Le fichier {DATA_FILE} n'a pas été trouvé. Veuillez vérifier le chemin d'accès.")
     exit()
 
 # Initialiser le contenu du rapport
@@ -84,7 +87,7 @@ else:
     report_content += "> Une faible corrélation signifie que l'Activité et la Solubilité mesurent des aspects différents du repliement. **Vous devriez prédire l'Activité en priorité**, car c'est la mesure de validation la plus importante.\n"
     
 # --- Sauvegarde du Rapport ---
-with open(report_path, 'w', encoding='utf-8') as f:
+with open(report_path, "w", encoding="utf-8") as f:
     f.write(report_content)
 
-print(f"\n--- Le rapport d'analyse a été enregistré avec succès dans le fichier : {report_path} ---")
+print(f"Analyse basique sauvegardée dans : {report_path}")

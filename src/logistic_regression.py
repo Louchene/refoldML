@@ -5,18 +5,27 @@ from sklearn.linear_model import LogisticRegression
 from sklearn.metrics import classification_report, accuracy_score, confusion_matrix
 import numpy as np
 from pathlib import Path
+import joblib
 
 # --- Configuration et Chargement ---
 PROJECT_ROOT = Path(__file__).parent.parent
-file_path_clean = PROJECT_ROOT / "data" / "REFOLDdb_CLEAN.csv"  # Read from data/
-model_report_path = 'model_logistic_regression_report.md'
+DATA_FILE = PROJECT_ROOT / "data" / "REFOLDdb_CLEAN.csv"
+
+REPORTS_DIR = PROJECT_ROOT / "reports"
+MODELS_DIR = PROJECT_ROOT / "models"
+REPORTS_DIR.mkdir(parents=True, exist_ok=True)
+MODELS_DIR.mkdir(parents=True, exist_ok=True)
+
+model_report_path = REPORTS_DIR / 'model_logistic_regression_report.md'
+model_path = MODELS_DIR / 'logistic_regression.joblib'
+
 target_variable = 'activity'
 
 # Charger le fichier nettoyé
 try:
-    df = pd.read_csv(file_path_clean, sep=';')
+    df = pd.read_csv(DATA_FILE, sep=';')
 except FileNotFoundError:
-    print(f"Erreur : Le fichier {file_path_clean} n'a pas été trouvé. Veuillez vérifier le chemin d'accès.")
+    print(f"Erreur : Le fichier {DATA_FILE} n'a pas été trouvé. Veuillez vérifier le chemin d'accès.")
     exit()
 
 # --- 1. Définition des Variables X (Explicatives) et Y (Cible) ---
@@ -46,8 +55,6 @@ Y = df[target_variable]
 scaler = StandardScaler()
 # L'utilisation de .loc ici sur la COPIE (X) est la méthode sécurisée
 X.loc[:, continuous_cols] = scaler.fit_transform(X[continuous_cols])
-
-# --- Reste du script (inchangé) ---
 
 # --- 3. Séparation des Données (Train/Test Split) ---
 X_train, X_test, Y_train, Y_test = train_test_split(
@@ -97,5 +104,8 @@ report_content += "\n\n"
 with open(model_report_path, 'w', encoding='utf-8') as f:
     f.write(report_content)
 
-print(f"\n--- Prêt à exécuter ! Assurez-vous d'avoir installé 'tabulate'. ---")
-print(f"Le rapport sera enregistré dans : {model_report_path}")
+# Sauvegarde du Modèle
+joblib.dump(model, model_path)
+
+print(f"Rapport sauvegardé: {model_report_path}")
+print(f"Modèle sauvegardé: {model_path}")

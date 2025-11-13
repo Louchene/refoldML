@@ -5,11 +5,20 @@ from sklearn.ensemble import RandomForestClassifier
 from sklearn.metrics import classification_report, accuracy_score, confusion_matrix
 import numpy as np
 from pathlib import Path
+import joblib
 
 # --- Configuration et Chargement ---
 PROJECT_ROOT = Path(__file__).parent.parent
 DATA_FILE = PROJECT_ROOT / "data" / "REFOLDdb_CLEAN.csv"  # Read from data/
-model_report_path = 'model_random_forest_report.md'
+
+# new: ensure output dirs and paths
+REPORTS_DIR = PROJECT_ROOT / "reports"
+MODELS_DIR = PROJECT_ROOT / "models"
+REPORTS_DIR.mkdir(parents=True, exist_ok=True)
+MODELS_DIR.mkdir(parents=True, exist_ok=True)
+
+model_report_path = REPORTS_DIR / 'model_random_forest_report.md'
+model_path = MODELS_DIR / 'random_forest.joblib'
 target_variable = 'activity'
 
 # Charger le fichier nettoyé
@@ -97,5 +106,9 @@ report_content += "\n\n"
 with open(model_report_path, 'w', encoding='utf-8') as f:
     f.write(report_content)
 
+# save trained model
+joblib.dump(model_rf, model_path)
+
 print(f"\n--- Le modèle Random Forest a été entraîné et évalué. ---")
 print(f"Le rapport détaillé a été enregistré dans : {model_report_path}")
+print(f"Le modèle entraîné a été enregistré dans : {model_path}")
